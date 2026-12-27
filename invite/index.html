@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aarush's 5th Birthday Invitation</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="compact.css">
+<link rel="stylesheet" href="video.css?v=9">
+</head>
+<body>
+<audio id="birthdayMusic" src="assets/birthday.mp3?v=8" preload="metadata" loop></audio>
+<canvas id="webs" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="sceneCurtain" class="scene-curtain" aria-hidden="true"><div class="curtain-web"></div><div class="curtain-stripe"></div></div>
+<div class="city" aria-hidden="true"><div id="skyline"></div></div>
+
+<div class="actions" aria-label="Invitation controls">
+  <button type="button" id="musicToggle" class="round-control" aria-label="Play birthday music" aria-pressed="false" title="Play birthday music"><span aria-hidden="true">♪</span><span id="musicText">Music off</span></button>
+  <button type="button" class="round-control replay" id="replay" hidden aria-label="Replay the envelope opening" title="Replay invitation"><span aria-hidden="true">↻</span><span>Replay</span></button>
+</div>
+
+<main>
+  <section id="intro" class="intro" aria-label="Open the birthday invitation">
+    <div class="intro-hanger" aria-hidden="true"><img src="assets/chibi-hang.webp" alt=""></div>
+    <div class="intro-beam" aria-hidden="true"></div>
+    <div class="intro-copy">
+      <p class="eyebrow">You've got an invitation!</p>
+      <h1>A SUPER<br><span>CELEBRATION</span><br>AWAITS.</h1>
+      <p class="tap-hint">Tap the envelope to open</p>
+    </div>
+    <button class="envelope-button" id="openInvite" type="button" aria-label="Open Aarush's birthday invitation">
+      <div class="envelope-shadow"></div>
+      <div class="envelope-shell">
+        <div class="inner-card">
+          <span class="mini-top">YOU'RE INVITED!</span>
+          <strong>AARUSH</strong>
+          <span class="mini-age">5</span>
+          <span class="mini-bottom">A SUPER BIRTHDAY!</span>
+        </div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-flap"></div>
+        <div class="seal"><span>5</span></div>
+      </div>
+      <span class="open-chip">OPEN INVITATION <span aria-hidden="true">›</span></span>
+    </button>
+    <div class="intro-hero" aria-hidden="true"><img src="assets/chibi-swing.webp" alt=""></div>
+  </section>
+
+  <section id="photoReveal" class="photo-reveal" hidden aria-label="Meet our little superhero">
+    <p class="eyebrow">A super birthday adventure</p>
+    <h2 class="photo-title" id="photoTitle">MEET OUR<br><span>LITTLE HERO!</span></h2>
+    <div class="photo-stage">
+      <div class="photo-panel active" data-photo="0">
+        <img src="assets/aarush-new-01.webp" alt="Aarush showing his watch">
+      </div>
+      <div class="photo-panel" data-photo="1">
+        <img src="assets/aarush-new-02.webp" alt="Aarush in a red jacket">
+      </div>
+      <div class="photo-panel" data-photo="2">
+        <img src="assets/aarush-new-03.jpg" alt="Aarush waving from a sculpture">
+      </div>
+      <div class="photo-panel" data-photo="3">
+        <img src="assets/aarush-new-04.webp" alt="Aarush posing in a costume">
+      </div>
+    </div>
+    <p id="photoWait" class="photo-wait" role="status" aria-live="polite" hidden>Preparing the birthday video…</p>
+    <div class="photo-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="photo-actions">
+      <button type="button" id="skipPhotos" class="details-link skip-photos">WATCH VIDEO NOW <span aria-hidden="true">›</span></button>
+      <button type="button" id="skipOpening" class="skip-opening">SKIP TO INVITATION</button>
+    </div>
+  </section>
+
+  <section id="videoReveal" class="video-reveal" hidden aria-label="Birthday video">
+    <div class="video-shell">
+      <h2 class="video-heading">AARUSH'S <span>BIRTHDAY VIDEO</span></h2>
+      <div class="video-frame">
+        <video id="birthdayVideo" controls playsinline preload="metadata" aria-label="Aarush's birthday video"></video>
+        <div id="videoLoading" class="video-overlay" role="status" aria-live="polite">Loading video…</div>
+        <button type="button" id="playVideo" class="video-play" hidden>▶ PLAY VIDEO</button>
+      </div>
+      <p id="videoStatus" class="video-status" role="status" aria-live="polite" hidden></p>
+      <button type="button" id="skipVideo" class="details-link skip-video">SKIP TO INVITATION <span aria-hidden="true">›</span></button>
+    </div>
+  </section>
+
+  <section id="invite" class="invite compact-invite" hidden aria-label="Birthday invitation">
+    <div class="compact-layout">
+      <section class="details-section" id="details" aria-labelledby="heroName">
+        <article class="party-card">
+          <header class="hero">
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <div class="hero-copy">
+              <p class="eyebrow">YOU'RE INVITED!</p>
+              <h1 id="heroName" class="hero-name">AARUSH'S</h1>
+              <p class="hero-sub">5TH BIRTHDAY<br>CELEBRATION</p>
+            </div>
+            <div class="portrait-frame">
+              <img src="assets/aarush-new-01.webp" alt="Aarush">
+            </div>
+            <div class="age-emblem" aria-hidden="true">5</div>
+            <img class="hero-pose" src="assets/landing.webp" alt="Spider-Man in a superhero landing pose">
+            <div class="stunt-strip" aria-hidden="true">
+              <div class="rooftop"></div>
+              <div id="walker" class="walker">
+                <img class="leg leg-left" src="assets/standing.webp" alt="">
+                <img class="leg leg-right" src="assets/standing.webp" alt="">
+                <img class="walk-body" src="assets/standing.webp" alt="">
+              </div>
+            </div>
+          </header>
+          <div class="ticket-body">
+            <div class="date-panel">
+              <span class="small-label">PARTY DATE</span>
+              <strong id="partyDate">1ST JANUARY 2027</strong>
+            </div>
+            <div class="info-grid">
+              <div class="detail-time">
+                <span class="detail-icon" aria-hidden="true">◷</span>
+                <div><span class="small-label">TIME</span><strong id="partyTime">7 PM ONWARDS</strong></div>
+              </div>
+              <div class="detail-venue">
+                <span class="detail-icon" aria-hidden="true">⌖</span>
+                <div><span class="small-label">VENUE</span><strong id="partyVenue">CASARIO MAIN CLUB</strong></div>
+              </div>
+            </div>
+            <div class="party-rules">
+              <div class="guest-rule"><strong id="partyGuests">KIDS WITH MOMS ONLY</strong></div>
+              <div class="dress-rule"><span class="dress-dots" aria-hidden="true"><i></i><i></i></span><div><span class="small-label">DRESS CODE</span><strong id="partyDress">RED &amp; BLACK</strong></div></div>
+            </div>
+            <a id="partyMap" class="map-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open venue map ›</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="rsvp-section" id="rsvp" aria-labelledby="rsvpTitle">
+        <div class="rsvp-card">
+          <div class="rsvp-heading">
+            <div>
+              <p class="eyebrow red">RSVP</p>
+              <h2 id="rsvpTitle">ARE YOU COMING?</h2>
+            </div>
+            <img src="assets/chibi-swing.webp" alt="" aria-hidden="true">
+          </div>
+          <div id="rsvpForm" role="group" aria-label="Will you attend?">
+            <div class="parent-name-field">
+              <label for="parentName">PARENT'S NAME</label>
+              <input id="parentName" type="text" name="parent_name" placeholder="Enter your name" autocomplete="name" maxlength="80" aria-describedby="publicRsvpNotice" required>
+              <small class="public-rsvp-notice" id="publicRsvpNotice">Your name and reply will be visible on the RSVP results page without a password. First name is fine.</small>
+            </div>
+            <div class="choices vote-choices">
+              <button type="button" class="choice vote-choice" id="voteYes" value="yes"><span><b>YES!</b><small>I'll be there</small></span></button>
+              <button type="button" class="choice vote-choice" id="voteNo" value="no"><span><b>NO</b><small>I can't make it</small></span></button>
+            </div>
+          </div>
+          <p class="status" id="formStatus" role="status" aria-live="polite" hidden></p>
+          <section id="rsvpConfirmation" class="rsvp-confirmation" role="status" aria-live="polite" hidden>
+            <img id="confirmationHero" src="assets/crouch.webp" alt="" aria-hidden="true">
+            <h3 id="confirmationTitle"></h3>
+            <p id="confirmationMessage">Your RSVP has been saved.</p>
+            <button id="changeReply" class="change-reply" type="button">CHANGE MY REPLY</button>
+          </section>
+          <p id="storageNote" class="storage-note" hidden></p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<!-- These actors are independent layers; stunts never block buttons or cover card text. -->
+<div class="actor-stage" aria-hidden="true">
+  <div id="swingActor" class="swing-actor"><div class="swing-web"></div><img src="assets/swing.webp" alt=""></div>
+  <div id="flipActor" class="flip-actor"><img src="assets/inverted.webp" alt=""></div>
+
+</div>
+<script src="media-config.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Compact superhero invitation — extends the original opening/photo animation. */
+@font-face{font-family:HeroHeadline;src:url(assets/comic-title.ttf) format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:PartyStrong;src:url(assets/party-bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--hero-gold:#ffda68;--paper:#fff5e0;--hero-red:#ed2e45;--hero-navy:#101b3c}
+body.invitation-open{background:radial-gradient(ellipse at 50% 24%,#375cae,#101f4a 50%,#0a1532 92%);min-height:100vh}
+.invitation-open .actor-stage{z-index:1;height:280px}
+.invitation-open .actions{top:14px;right:max(14px,calc((100vw - 1080px)/2))}
+.compact-invite{min-height:clamp(600px,var(--view-h,100vh),1100px);padding:66px 18px 21px;display:grid;place-items:center}
+.compact-layout{width:min(1060px,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:center}
+.compact-layout .details-section,.compact-layout .rsvp-section{display:block;padding:0;margin:0;min-width:0;width:100%}
+.compact-layout .party-card{width:100%;margin:0;border:3px solid #ffce59;background:var(--paper);border-radius:18px;box-shadow:0 6px 0 #b97b29,0 12px 0 #071735,0 25px 65px #060e29a0;overflow:hidden}
+.compact-layout .party-card:before,.compact-layout .party-card:after{display:none}
+.compact-layout .hero{min-height:0;height:231px;display:block;text-align:left;position:relative;padding:0;overflow:hidden;isolation:isolate;background:linear-gradient(127deg,#be1734 0%,#f12b43 48%,#173a8c 48.3%,#0e245a 100%);border-bottom:5px solid #ffca58}
+.compact-layout .hero:before{background:radial-gradient(circle,#ffefed4a 1px,transparent 1.5px);background-size:9px 9px;mask-image:linear-gradient(100deg,#000 0,transparent 50%,#000 100%);opacity:.52}
+.compact-layout .hero:after{content:"";position:absolute;inset:-20px;z-index:-1;background:repeating-conic-gradient(from 18deg at 73% 58%,#ffe2aa20 0 6deg,transparent 6deg 19deg);mask-image:radial-gradient(ellipse at center,black 0,transparent 75%);pointer-events:none}
+.compact-layout .hero-orbit{position:absolute;width:390px;left:71%;top:58%;z-index:-1;opacity:.7}
+.compact-layout .hero-copy{position:absolute;z-index:4;left:23px;top:24px;width:70%;display:block;text-align:left;transform:rotate(-2deg)}
+.compact-layout .hero-copy .eyebrow{display:inline-block;background:#ffe08a;color:#17234a;border:1px solid #fff0bf;box-shadow:2px 3px 0 #8e1b34;letter-spacing:.1em;font-family:PartyStrong,PartySans,sans-serif;font-size:11px;font-weight:700;padding:6px 13px;border-radius:5px;margin-bottom:11px;transform:rotate(-2deg)}
+.compact-layout .hero-name{font-family:HeroHeadline,ComicDisplay,Impact,sans-serif;font-weight:700;font-style:italic;letter-spacing:-.01em;line-height:.91;color:#fff7df;font-size:clamp(64px,7vw,100px);text-shadow:3px 3px #78162f,6px 6px #0b1c48;margin:0;transform:none;white-space:nowrap}
+.compact-layout .hero-sub{color:#ffd969;font-family:PartyStrong,PartySans,sans-serif;font-weight:700;font-size:clamp(17px,2.35vw,24px);line-height:1.16;letter-spacing:.01em;transform:none;margin-top:14px;text-shadow:2px 2px #9d1633}
+.compact-layout .age-emblem{position:absolute;top:11px;right:23px;color:#ffdc64;font-family:HeroHeadline,ComicDisplay,Impact,sans-serif;font-style:italic;font-weight:700;font-size:clamp(116px,13vw,174px);line-height:.9;z-index:1;margin:0;text-shadow:2px 2px #fff1b0,4px 5px #d68b27;filter:drop-shadow(0 5px 0 #0d173b);transform:rotate(8deg)}
+.compact-layout .hero-pose{position:absolute;width:clamp(124px,16vw,198px);max-width:37%;right:0;bottom:-2px;z-index:3;filter:drop-shadow(0 7px 6px #07132d88);animation:heroBreathe 3.2s ease-in-out infinite}
+@keyframes heroBreathe{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:2deg}}
+.compact-layout .stunt-strip{height:45px;width:100%;position:absolute;bottom:0;left:0;z-index:2;opacity:.9;overflow:hidden;margin:0;pointer-events:none}
+.compact-layout .rooftop{height:4px;display:none}
+.compact-layout .stunt-strip .walker{bottom:3px;height:43px;width:auto;filter:drop-shadow(1px 3px 3px #08102a90)}
+.compact-layout .ticket-body{padding:19px 17px 17px;text-align:left;background:radial-gradient(circle at top right,#ffedbd30,transparent 45%),var(--paper)}
+.compact-layout .date-panel{position:relative;margin:0 0 12px;padding:13px 13px 15px;border-radius:10px;background:linear-gradient(135deg,#fff0b3,#ffcd55);border:1.5px solid #e7a839;box-shadow:0 3px 0 #cf9028;overflow:hidden}
+.compact-layout .date-panel:after{content:"";position:absolute;top:0;right:0;bottom:0;width:27%;background:repeating-linear-gradient(135deg,transparent 0 7px,#a4691320 7px 10px);mask-image:linear-gradient(to left,#000,transparent)}
+.compact-layout .small-label{color:#755124;font-family:PartyStrong,PartySans,sans-serif;font-size:10px;font-weight:700;letter-spacing:.13em;margin-bottom:4px;line-height:1.15}
+.compact-layout .date-panel strong{position:relative;z-index:1;font-family:PartyStrong,PartySans,sans-serif;color:#152650;font-size:clamp(23px,3.3vw,38px);line-height:1.04;font-weight:700;letter-spacing:-.045em;white-space:normal}
+.compact-layout .info-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:9px;margin:14px 0 0}
+.compact-layout .info-grid>div{display:flex;gap:9px;align-items:center;text-align:left;min-width:0;min-height:68px;padding:10px 10px;background:#e7edf6;border:1px solid #cad5e8;border-radius:10px}
+.compact-layout .info-grid>div.detail-venue{background:#ffe6d9;border-color:#e9c7b5}
+.compact-layout .detail-icon{flex:0 0 29px;display:grid;place-items:center;color:#1d4c90;border-radius:10px;width:29px;height:29px;background:#cddbf0;font-size:19px;font-family:Arial,sans-serif}
+.compact-layout .detail-venue .detail-icon{color:#a7293d;background:#f8d2c3}
+.compact-layout .info-grid .small-label{font-size:9px;color:#58627c;letter-spacing:.1em}
+.compact-layout .info-grid strong{font-family:PartyStrong,PartySans,sans-serif;font-weight:700;font-size:clamp(13px,2vw,18px);line-height:1.15;color:#17294f;overflow-wrap:normal;letter-spacing:-.015em}
+.compact-layout .guest-rule{display:flex;justify-content:center;align-items:center;background:#c7223e;color:#fff4df;border:1px solid #a91832;border-radius:9px;padding:11px 10px;margin:11px 0 0;box-shadow:0 3px 0 #8f1630}
+.compact-layout .guest-rule strong{font-family:PartyStrong,PartySans,sans-serif;font-size:clamp(13px,2.1vw,18px);line-height:1.15;font-weight:700;letter-spacing:.01em}
+.compact-layout .map-link{display:block;text-align:center;margin:12px 0 0;font-size:11px}
+.compact-layout .rsvp-card{width:100%;padding:23px 20px 17px;border:2px solid #6e8ec0;background:linear-gradient(150deg,#243d78 0,#14264e 59%,#0e1c3d 100%);border-radius:18px;box-shadow:0 8px 0 #09132f,0 23px 48px #070e2b8a;overflow:hidden}
+.compact-layout .rsvp-heading{display:flex;align-items:center;justify-content:space-between;gap:11px;margin-bottom:15px}
+.compact-layout .rsvp-heading img{width:51px;height:56px;object-fit:contain;filter:drop-shadow(2px 3px 4px #09132b90);flex-shrink:0;animation:sidebob 3.5s ease-in-out infinite}
+.compact-layout .rsvp-card .eyebrow{margin:0 0 2px;color:#ffdb7d;font-family:PartyStrong,PartySans,sans-serif;letter-spacing:.17em;font-size:10px}
+.compact-layout .rsvp-card h2{font-family:HeroHeadline,ComicDisplay,Impact,sans-serif;font-style:italic;font-weight:700;font-size:clamp(31px,4.5vw,48px);line-height:.95;letter-spacing:-.01em;margin:0;text-shadow:3px 3px #081630}
+.compact-layout .choices{gap:9px;margin:0 0 12px}
+.compact-layout .choice>span{min-height:73px;background:#122345;border:1.5px solid #7089ba;border-radius:9px;gap:2px}
+.compact-layout .choice b{font-family:HeroHeadline,ComicDisplay,Impact,sans-serif;font-style:italic;font-weight:700;letter-spacing:.03em;font-size:31px;line-height:1}
+.compact-layout .choice small{font-family:PartySans,Arial,sans-serif;font-size:10px;color:#c4d1e6}
+.compact-layout .choice input:checked+span{border-color:#ffda68;box-shadow:0 0 0 2px #ffce5940;transform:translateY(-1px)}
+.compact-layout .name-label{font-size:11px;font-family:PartyStrong,PartySans,sans-serif;margin-bottom:5px}
+.compact-layout #guestName{min-height:45px;border:1.5px solid #ccd6ec;font-size:16px;padding:10px 12px;border-radius:8px}
+.compact-layout .submit{min-height:43px;font-family:PartyStrong,PartySans,sans-serif;font-size:13px;margin-top:10px;border-radius:8px;box-shadow:0 4px 0 #8b142e}
+.compact-layout .status{font-size:11px;margin:12px 0 0;line-height:1.4;min-height:0}
+.compact-layout .storage-note{font-size:10px;margin-top:10px;padding:7px 9px;line-height:1.35}
+.compact-layout .privacy{font-size:9px;line-height:1.4;margin-top:13px;padding-top:9px}
+.compact-layout .rsvp-confirmation{padding:4px 6px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;animation:confirmationIn .4s cubic-bezier(.2,.84,.25,1) both}
+@keyframes confirmationIn{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+.compact-layout .rsvp-confirmation img{width:100px;max-height:105px;object-fit:contain;filter:drop-shadow(0 4px 5px #07132965)}
+.compact-layout .rsvp-confirmation h3{font-family:HeroHeadline,ComicDisplay,Impact,sans-serif;font-style:italic;font-weight:700;font-size:clamp(31px,5vw,44px);line-height:1.03;color:#ffde78;overflow-wrap:anywhere;margin:0}
+.compact-layout .rsvp-confirmation.no h3{color:#ffe8bb}
+.compact-layout .rsvp-confirmation p{color:#cdd7ea;font-size:12px}
+.compact-layout .change-reply{font-family:PartyStrong,PartySans,sans-serif;font-size:11px;letter-spacing:.035em;padding:10px 13px;border-radius:7px;border:1px solid #8ea5cd;color:#fff5df;background:#14264b;margin-top:3px}
+@media(max-width:760px){
+  .compact-invite{padding:57px 12px 15px;min-height:0;display:block}
+  .compact-layout{grid-template-columns:minmax(0,1fr);gap:15px;max-width:510px;margin:0 auto}
+  .compact-layout .party-card{border-radius:14px}
+  .compact-layout .hero{height:174px;border-bottom-width:4px}
+  .compact-layout .hero-copy{top:16px;left:15px;width:76%}
+  .compact-layout .hero-copy .eyebrow{font-size:9px;padding:5px 9px;margin-bottom:10px}
+  .compact-layout .hero-name{font-size:clamp(51px,13vw,69px);max-width:100%}
+  .compact-layout .hero-sub{font-size:clamp(13px,4vw,19px);margin-top:10px}
+  .compact-layout .age-emblem{font-size:118px;top:8px;right:16px}
+  .compact-layout .hero-pose{width:118px;max-width:36%;bottom:0;right:0}
+  .compact-layout .stunt-strip{height:31px}
+  .compact-layout .stunt-strip .walker{height:31px;bottom:1px}
+  .compact-layout .ticket-body{padding:13px 12px 13px}
+  .compact-layout .date-panel{padding:10px 11px 11px}
+  .compact-layout .date-panel strong{font-size:clamp(22px,6.5vw,28px)}
+  .compact-layout .info-grid{margin-top:12px;gap:7px}
+  .compact-layout .info-grid>div{padding:8px 7px;min-height:58px;gap:5px}
+  .compact-layout .detail-icon{width:23px;height:23px;flex-basis:23px;border-radius:6px;font-size:15px}
+  .compact-layout .info-grid strong{font-size:clamp(12px,3.7vw,16px)}
+  .compact-layout .guest-rule{padding:9px 8px;margin-top:9px}
+  .compact-layout .guest-rule strong{font-size:clamp(12px,3.8vw,15px)}
+  .compact-layout .rsvp-card{padding:14px 13px 12px;border-radius:14px}
+  .compact-layout .rsvp-heading{margin-bottom:10px}
+  .compact-layout .rsvp-heading img{width:38px;height:42px}
+  .compact-layout .rsvp-card h2{font-size:clamp(32px,8.6vw,44px)}
+  .compact-layout .choices{margin-bottom:10px;gap:8px}
+  .compact-layout .choice>span{min-height:57px}
+  .compact-layout .choice b{font-size:27px}
+  .compact-layout .choice small{font-size:9px}
+  .compact-layout .name-label{font-size:11px}
+  .compact-layout #guestName{min-height:42px;padding:8px 10px}
+  .compact-layout .submit{min-height:42px;margin-top:9px}
+  .compact-layout .privacy{margin-top:10px;padding-top:7px}
+  .compact-layout .rsvp-confirmation img{width:80px;max-height:76px}
+  .compact-layout .rsvp-confirmation h3{font-size:clamp(30px,8.1vw,39px)}
+}
+@media(max-width:370px){
+  .compact-invite{padding-left:9px;padding-right:9px}
+  .compact-layout .hero-copy{left:12px}
+  .compact-layout .hero-name{font-size:50px}
+  .compact-layout .small-label{font-size:9px}
+  .compact-layout .info-grid>div{gap:3px;padding:7px 5px}
+  .compact-layout .detail-icon{display:none}
+  .compact-layout .date-panel strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .compact-layout .hero-pose,.compact-layout .rsvp-heading img,.compact-layout .rsvp-confirmation{animation:none!important}
+}
